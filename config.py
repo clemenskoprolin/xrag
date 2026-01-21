@@ -3,8 +3,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# --- Configuration ---
-
 # -- Vector Database --
 DB_PATH = os.getenv("DB_PATH", "./vector_store")
 COLLECTION_NAME = os.getenv("COLLECTION_NAME", "xrag_docs")
