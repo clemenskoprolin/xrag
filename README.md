@@ -1,7 +1,7 @@
 # xRAG
 **Explainable Document Q&A System with Swappable Inference Backends**
 
-xRAG is a local Retrieval-Augmented Generation (RAG) system designed to solve the "Black Box" problem of LLMs. Unlike standard chat-with-pdf tools, X-RAG implements an **"Auditor" architecture**: it forces the LLM to cite specific source chunks, verify relevance, and compute a hybrid confidence score before answering. It rejects anwers when there is insufficent evidence.
+xRAG is a local Retrieval-Augmented Generation (RAG) system designed to solve the "Black Box" problem of LLMs. Unlike standard chat-with-pdf tools, xRAG implements an **"Auditor" architecture**: it forces the LLM to cite specific source chunks, verify relevance, and compute a hybrid confidence score before answering. It rejects anwers when there is insufficent evidence.
 
 The system is engineered to be hardware-agnostic. It features a modular inference layer that allows developers to swap between **vLLM** serving (on NVIDIA) and local inference using **llama-cpp** (on macOS or other Laptops).
 
@@ -41,8 +41,8 @@ The system is engineered to be hardware-agnostic. It features a modular inferenc
 * **Explainable RAG**: Every answer comes with exact source citations (Page & Section) and a reasoning trace.
 * **Hybrid Confidence Scoring**: Combines vector retrieval similarity scores with the LLM's internal confidence to flag weak answers.
 * **Hardware Agnostic**:
-* **Mac/other Laptops**: Runs natively via `llama-cpp-python` (supports Metal).
-* **Production/GPU**: Drop-in support for `vLLM` on NVIDIA GPUs.
+  * **Mac/other Laptops**: Runs natively via `llama-cpp-python` (supports Metal).
+  * **Production/GPU**: Drop-in support for `vLLM` on NVIDIA GPUs.
 
 
 * **Fail-Safe Logic**: Automatically rejects queries if retrieval similarity drops below a strict threshold (0.18), preventing hallucination on irrelevant topics.
@@ -68,7 +68,7 @@ This uses `vLLM` for high-throughput production serving.
 1. Get a suitable model from [Huggingface](https://huggingface.co). E.g. Qwen2.5-Coder-7B-Instruct-bnb-4bit
 2. Configure .env by uncommeting & replacing 
 ``# LLM_MODEL_NAME=unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit``
-3. Run `uv add vllm` for addiationally adding vllm as a dependency.
+3. Run `uv add vllm` for adding vllm as a dependency.
 3. Run the server script:
 ```bash
 bash scripts/run_vllm.sh &
@@ -79,7 +79,7 @@ This uses `llama-cpp-python` with Metal acceleration.
 
 1. Download a suitable model from Huggingface(https://huggingface.co) and place it in `./models/`. E.g. Qwen2.5-14B-Instruct-Q4_K_M-GGUF
 2. Configure .env by replacing 
-``# MODEL_PATH=./models/qwen2.5-14b-instruct-q4_k_m.gguf``
+``MODEL_PATH=./models/qwen2.5-14b-instruct-q4_k_m.gguf``
 3. Run the server:
 ```bash
 uv run server_mac.py &
