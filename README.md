@@ -33,7 +33,9 @@ The system is engineered to be hardware-agnostic. It features a modular inferenc
 * **Similarity Metric**: Relevance is quantified using Cosine Similarity $S_C(A, B) = \frac{A \cdot B}{||A|| ||B||}$. A strict rejection threshold is applied to filter noise.
 * **Neighbor Merging**: To solve context fragmentation, the system employs a spatial locality algorithm. If retrieved chunks are adjacent in the source document and satisfy $\Delta_{index} < \varepsilon$, they are topologically merged into a single coherent context block before inference.
 * **Audit-Based Generation**: The LLM is constrained to a JSON schema, enforcing separation of reasoning, citation indices, and answer text.
-* **Hybrid Confidence Scoring**: The final confidence metric is a weighted aggregate of retrieval density and generation probability: $$ C_{final} = \frac{\mu(S_{retrieval}) + C_{model}}{2} $$
+* **Hybrid Confidence Scoring**: The final confidence metric is a weighted aggregate of retrieval density and generation probability:
+
+$$ C_{final} = \frac{\mu(S_{retrieval}) + C_{model}}{2} $$
 
 
 ## Features
@@ -60,7 +62,7 @@ uv sync
 
 ### Choose your Inference Backend
 
-You must run *one* of the following servers in a separate terminal window before starting the app.
+You must run *one* of the following servers before starting the app.
 
 **Option A: vLMM for NVIDIA GPU / Linux**
 This uses `vLLM` for high-throughput production serving.
